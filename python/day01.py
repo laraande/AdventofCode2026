@@ -33,6 +33,32 @@ def part1(data):
 
 
 def part2(data):
+    linecount = 0
+    commonIds = {}
+    for item in data:
+        if item in commonIds:
+            val = commonIds[item]
+            val += 1
+            commonIds[item] = val
+        else:
+            commonIds[item] = 1
+
+        linecount += 1
+
+    print("LineCount: ",linecount)
+    print("CommonIds: ", len(commonIds))
+
+    sorted_ids = dict(sorted(commonIds.items(), key=lambda item: item[1], reverse=False))
+    t3 = list(sorted_ids.items())[:3]
+
+    print("Bottom 3 ids: ", t3[0][0], " ", t3[1][0], " " , t3[2][0])
+
+    total = int(t3[0][0]) * int(t3[1][0]) * int(t3[2][0])
+    print("Product: ", total)
+    return None
+
+
+
     return None
 
 def readFile(filename):
