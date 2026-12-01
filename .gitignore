@@ -1,6 +1,7 @@
 # AoC asks that inputs and puzzle text not be published
 inputs/
 .env
+.cache/
 
 # python / uv
 .venv/

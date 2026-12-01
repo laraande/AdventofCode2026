@@ -4,13 +4,14 @@ N   := $(shell echo $(DAY) | sed 's/^0*//')
 D   := $(shell printf %02d $(N))
 IN  := ../inputs/day$(D)$(if $(EX),.example,).txt
 
-.PHONY: help new fetch py go
+.PHONY: help new fetch py go progress
 
 help:
 	@echo "make new   [DAY=n]        create python + go starter files and fetch input"
 	@echo "make fetch [DAY=n]        download input only"
 	@echo "make py    [DAY=n] [EX=1] run python solution (EX=1 uses dayNN.example.txt)"
 	@echo "make go    [DAY=n] [EX=1] run go solution"
+	@echo "make progress            update README stars from your private leaderboard"
 	@echo "DAY defaults to today ($(D))"
 
 new:
@@ -28,3 +29,6 @@ py:
 
 go:
 	cd go && go run ./day$(D) $(IN)
+
+progress:
+	@python3 scripts/progress.py
